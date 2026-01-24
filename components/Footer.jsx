@@ -1,43 +1,41 @@
 import Link from 'next/link'
+import { useRef } from 'react'
+import { useInViewOnce } from './useInViewOnce'
+import FooterSignature from './FooterSignature'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
+  const signatureRef = useRef(null)
+  const signatureInView = useInViewOnce(signatureRef, { rootMargin: '0px 0px -15% 0px', threshold: 0.2 })
 
   return (
-    <footer className="bg-dark-900 border-t border-dark-700 mt-24">
-      <div className="max-w-6xl mx-auto px-6 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-          <div>
-            <h3 className="text-white font-semibold mb-4">Ventex AI</h3>
-            <p className="text-sm text-gray-400">
-              Offline text-to-3D generation for enterprise and professional users.
-            </p>
-          </div>
-          <div>
-            <h4 className="text-white font-semibold mb-4">Product</h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link href="/download/windows" className="text-blue-accent hover:text-blue-light">
-                  Download
-                </Link>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="text-white font-semibold mb-4">Legal</h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <a href="/privacy" className="text-blue-accent hover:text-blue-light">
-                  Privacy Policy
-                </a>
-              </li>
-            </ul>
-          </div>
+    <footer className="bg-white-base border-t border-gray-200 mt-32">
+      <div className="max-w-7xl mx-auto px-8 py-16">
+        {/* Signature mark (no CTA, no links) */}
+        <div ref={signatureRef} className="py-20 md:py-28 flex justify-center">
+          <FooterSignature play={signatureInView} />
         </div>
 
-        <div className="border-t border-dark-700 pt-6">
+        <div className="flex flex-col md:flex-row justify-between items-start gap-12 mb-12">
+          <div className="max-w-md">
+            <p className="text-sm text-gray-600 leading-relaxed">
+              Ventex AI generates 3D models from text using local GPU computation. 
+              Privacy-first, offline-first, professional tool.
+            </p>
+          </div>
+          <nav className="flex flex-col gap-2">
+            <Link href="/download/windows" className="text-sm text-gray-600 hover:text-orange-accent transition-colors">
+              Download
+            </Link>
+            <a href="/privacy" className="text-sm text-gray-600 hover:text-orange-accent transition-colors">
+              Privacy Policy
+            </a>
+          </nav>
+        </div>
+
+        <div className="border-t border-gray-200 pt-8">
           <p className="text-xs text-gray-500">
-            © {currentYear} Ventex AI. All rights reserved.
+            © {currentYear} Ventex AI
           </p>
         </div>
       </div>
